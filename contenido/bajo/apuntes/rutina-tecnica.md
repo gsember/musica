@@ -1,74 +1,72 @@
-# Rutina diaria de técnica
+# Rutina técnica
 
-Unos 30 minutos por la mañana, en cuatro bloques. Objetivo: técnica de las dos manos **orientada a velocidad en semicorcheas**, con "Hit Me With Your Rhythm Stick" como termómetro.
+La misma todos los días, 23 minutos, siempre en este orden. No cambia por día de la semana: avanzás cuando algo sale limpio.
+
+Las permutaciones y la lectura van por tu lado, como siempre. No forman parte de esta rutina.
 
 Libros: **Complete Fingerstyle Bass Technique** (CF) y **Creative Bass Technique Exercises** (CB), los dos de Dan Hawkins. El audio se baja gratis en fundamental-changes.com.
 
-## Reglas de progresión (CF)
+| | Qué | Minutos |
+|---|---|---|
+| 1 | Complete Fingerstyle: el ejemplo en el que estés | 8 |
+| 2 | Creative Bass: el que sigue en el libro | 5 |
+| 3 | Creative Bass: el fijo (un día 4i, el otro 4a) | 5 |
+| 4 | Termómetro: "Hit Me With Your Rhythm Stick" | 5 |
 
-- Buscá tu tempo cómodo y anotalo.
-- En la sesión siguiente subí **como máximo 5 BPM**.
-- Si te estancás, volvé al tempo de la sesión anterior y arrancá de nuevo desde ahí.
-- El tempo donde deja de salir limpio es la marca para mañana.
-- Si algo duele, cortá por ese día.
+**Si llegó algo del profe**, reemplaza al punto 2 ese día. No se suma encima.
 
-Anotá cada día, en texto libre, donde te quede cómodo: ejemplo, BPM limpio y qué falló.
+## Cómo se avanza
 
-**Lectura:** los ejemplos se leen en la partitura, no en el tab. El tab queda para confirmar la posición cuando dudás, después de haber leído la nota.
+- **Limpio** es tres vueltas seguidas sin notas apagadas y sin correrte del clic.
+- Si salió limpio, mañana subís **5 BPM como máximo**.
+- Si no salió, mañana repetís el mismo tempo.
+- Si te estancás varios días, bajás al tempo anterior y volvés a subir desde ahí.
+- Si algo duele, cortás por ese día.
 
----
+Anotá el BPM limpio de cada cosa en texto libre, donde te quede cómodo. Es lo único que necesitás para saber dónde arrancar mañana.
 
-## Bloque 1 · Permutaciones (5 min)
-
-4 permutaciones por día, **30 segundos cada una con metrónomo** (CF, p. 19). En 6 días recorrés las 24.
-
-| Día | Permutaciones |
-|---|---|
-| Lunes | 1-2-3-4 · 1-2-4-3 · 1-3-2-4 · 1-3-4-2 |
-| Martes | 1-4-2-3 · 1-4-3-2 · 2-1-3-4 · 2-1-4-3 |
-| Miércoles | 2-3-1-4 · 2-3-4-1 · 2-4-1-3 · 2-4-3-1 |
-| Jueves | 3-1-2-4 · 3-1-4-2 · 3-2-1-4 · 3-2-4-1 |
-| Viernes | 3-4-1-2 · 3-4-2-1 · 4-1-2-3 · 4-1-3-2 |
-| Sábado | 4-2-1-3 · 4-2-3-1 · 4-3-1-2 · 4-3-2-1 |
-| Domingo | Las 4 o 5 que más te costaron en la semana |
+Los ejemplos se leen en la partitura, no en el tab. El tab queda para confirmar la posición cuando dudás.
 
 ---
 
-## Bloque 2 · Complete Fingerstyle, orden orientado a velocidad (8 min)
+## 1 · Complete Fingerstyle (8 min)
 
-Sin orden lineal: solo lo que sirve para semicorcheas rápidas cruzando cuerdas. Pasás al siguiente cuando el actual sale limpio.
+Solo lo que sirve para semicorcheas rápidas cruzando cuerdas, en este orden. Pasás al siguiente cuando el actual sale limpio al objetivo.
 
-| Orden | Ejemplos | Qué trabaja | Tempo en el libro |
+| Orden | Ejemplos | Qué trabaja | Tempo |
 |---|---|---|---|
-| 1 (actual) | 2f–2g | Raking y rolling; 2g es el mismo riff en semicorcheas | 2g: regla +5 BPM |
-| 2 | 5a–5c | Building Speed: semicorcheas cíclicas, escala mayor | 5b: arrancar a 60, subir de a 5 |
-| 3 | 5f | Salto de octava + semicorcheas con string skipping | Subirlo hasta tocarlo sobre el backing |
-| 3b | 2n–2p | String Skipping — solo si en 5f te trabás cruzando cuerdas | — |
+| 1 | 2f–2g | Raking y rolling; 2g es el mismo riff en semicorcheas | 2f sin metrónomo; 2g regla +5 |
+| 2 | 5a–5c | Building Speed: semicorcheas cíclicas, escala mayor | 5b: arrancar a 60 |
+| 3 | 5f | Salto de octava + semicorcheas con string skipping | Hasta tocarlo sobre el backing |
+| 3b | 2n–2p | String skipping, solo si en 5f te trabás cruzando cuerdas | — |
 | 4 | 5d–5e | Líneas rápidas rock y funk sobre backing | 5d: objetivo 160 |
 | 5 | 5g–5j | Pulsación con tres dedos | — |
 | 6 | 5k–5p | Tres notas por cuerda · tresillos de semicorchea | 5n: 60 o menos hasta que salga |
 
 El resto del libro (muteo, tono, recursos expresivos, acordes, piezas) queda como consulta.
 
+## 2 · Creative Bass, el que sigue (5 min)
+
+Un ejemplo por vez, en el orden del libro, desde donde estés. Cuando sale limpio, pasás al siguiente. Si llegás a 4a o 4i, los salteás: ya los tocás en el punto 3.
+
+## 3 · Creative Bass, el fijo (5 min)
+
+Un día uno, al día siguiente el otro.
+
+- **4i** (p. 43). Inspirado en la línea de Norman Watt-Roy: pentatónica menor de G en semicorcheas por las cuatro cuerdas. Alternancia estricta, salvo las dos primeras notas de cada compás, que van las dos con el índice.
+- **4a** (p. 35). Semicorcheas estilo Rocco Prestia. Objetivo 120, empezando bastante más lento. Alternancia índice-medio; las dos últimas notas del primer compás van con el dedo 4.
+
+## 4 · Termómetro (5 min)
+
+"Hit Me With Your Rhythm Stick", de punta a punta, con la línea sacada en Moises.
+
+Arrancás en el tempo donde te sale limpia y subís con la misma regla. Si una parte te frena, aislala y loopeala lenta antes de volver a la línea completa. La meta es el tempo original: ese número es el que muestra si la rutina te está dando velocidad.
+
 ---
 
-## Bloque 3 · Creative Bass (10 min)
+## Consulta: tempos que da Creative Bass
 
-**5 min · ejemplo del día.** Seguí el libro en orden desde donde estás (**1e**). Un ejemplo por día; si no sale limpio, repetilo al día siguiente.
-
-**5 min · ejemplo fijo, alternando días:**
-
-| Días | Ejemplo | Por qué |
-|---|---|---|
-| Lunes · Miércoles · Viernes | **4i** | Inspirado en la línea de Norman Watt-Roy: pentatónica menor de G en semicorcheas por las cuatro cuerdas, alternancia estricta |
-| Martes · Jueves · Sábado | **4a** | Semicorcheas estilo Rocco Prestia; objetivo 120, empezar bastante más lento |
-| Domingo | El que venga más atrasado | — |
-
-Cuando el ejemplo del día llegue a 4a o 4i, pasá al siguiente del libro.
-
-### Tempos que da el libro
-
-Solo los ejemplos que traen indicación; en el resto, usar la regla +5 BPM.
+Solo los ejemplos que traen indicación; en el resto, la regla de +5 BPM.
 
 | Ejemplo | Indicación |
 |---|---|
@@ -95,19 +93,8 @@ Solo los ejemplos que traen indicación; en el resto, usar la regla +5 BPM.
 | 7f | Sin metrónomo: escuchar el vibrato |
 | 7g | Sin clic al principio; objetivo 120 |
 
-**Notas**
+**Notas sobre el libro**
 
-- En el libro, cada etiqueta "Example" va arriba de su figura, y el texto que la sigue habla del ejemplo siguiente. Por eso el de Norman Watt-Roy es el **4i** (p. 43), aunque su explicación aparezca debajo del 4h.
+- Cada etiqueta "Example" va arriba de su figura, y el texto que la sigue habla del ejemplo siguiente. Por eso el de Norman Watt-Roy es el **4i** (p. 43), aunque su explicación aparezca debajo del 4h.
 - En el capítulo de jazz el texto numera corrido uno respecto de las figuras: el de extensiones es la figura **6e**, y el de raking con ghost notes (estilo Jaco) es la figura **6f**. Esta rutina usa siempre la letra de la figura.
-- No son fingerstyle: 2b, 4e, 5a, 5b (púa); 4c, 4g, 5f, 5g (slap); 5j, 7g (tapping). Si el tiempo no alcanza, son los primeros que se pueden recortar.
-
----
-
-## Bloque 4 · Termómetro: "Hit Me With Your Rhythm Stick" (5 min)
-
-1. Sacá la línea con Moises (bajo aislado).
-2. Bajá el tempo hasta donde te sale limpia de punta a punta y anotá ese BPM como punto de partida.
-3. Cada sesión, +5 BPM como máximo, con la misma regla de estancamiento.
-4. Si una parte concreta te frena, aislala y loopeala a tempo lento antes de volver a la línea completa.
-
-La meta es llegar al tempo original. Ese número en el registro es el que muestra si la rutina te está dando velocidad.
+- No son fingerstyle: 2b, 4e, 5a, 5b (púa); 4c, 4g, 5f, 5g (slap); 5j, 7g (tapping). Si el tiempo no alcanza, son los primeros que se pueden saltear.

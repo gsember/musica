@@ -2,17 +2,9 @@
 
 Hoy la fundamental deja de ser una nota que buscás y pasa a ser un lugar que oís.
 
-## Técnica · 23 min
+Antes de arrancar, grabá las dos memorias de la semana en la RC-600 (el vamp y el drone).
 
-**Permutaciones · 5 min · 60 BPM** (CF p. 19). 1-2-3-4 · 1-2-4-3 · 1-3-2-4 · 1-3-4-2. Treinta segundos cada una.
-
-**CF 2f · 3 min · sin metrónomo** (p. 29). Antes de tocar, leé la partitura y marcá dónde hay raking (bajás a la cuerda más grave con el mismo dedo que acaba de pulsar) y dónde hay rolling (un dedo de la izquierda pisa dos cuerdas en el mismo traste). Las notas rolladas suenan separadas, no se pisan.
-
-**CF 2g · 5 min · 60 BPM** (p. 30). El mismo riff, en semicorcheas.
-
-**CB 1e · 5 min · 60 BPM** (p. 13). Cada compás arranca con el dedo 2, salvo los compases 3 y 7, que arrancan con el 1. El pulgar apoyado en la cuerda de abajo de la que tocás. Si suena una cuerda que no tocaste, eso es lo que hay que arreglar.
-
-**CB 4i · 5 min · 60 BPM** (p. 43). Alternancia estricta, salvo las dos primeras notas de cada compás, que van las dos con el índice. Todas las notas del mismo largo.
+**Técnica · 23 min.** Tu [rutina](#/bajo/apuntes/rutina-tecnica).
 
 ## Oído · 12 min
 
@@ -38,11 +30,7 @@ Diez vueltas. Lo que importa es entrar a la nota justa en el tiempo justo, no en
 
 ## Aplicación · 10 min
 
-**Termómetro · 5 min · 70 BPM.** "Hit Me With Your Rhythm Stick", de punta a punta.
-
-**Sobre el loop · 5 min · 75 BPM.** Vamp **D | G | Bm | A**, un compás por acorde.
-
-Primero en negras, cuatro vueltas, exactamente esto:
+Sobre el loop de la semana. En negras, cuatro vueltas, exactamente esto:
 
 ```
 D   |  D   F#  A   F#

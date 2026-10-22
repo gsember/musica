@@ -135,7 +135,12 @@ No hay registro de progreso en el sitio (rúbricas, aciertos, exportaciones). Ex
 
 ### Sesión diaria del curso
 
-Cada semana sigue la misma estructura de 45 minutos: Técnica 23' (la rutina de `bajo/apuntes/rutina-tecnica.md`, bloques 1 a 3; los ejemplos se leen en partitura, esa es la lectura) + Oído 12' (no se recorta nunca) + Aplicación 10' (5' de termómetro + 5' de técnica sobre la armonía de la semana, con una consigna por día).
+Cada día tiene la misma estructura de 45 minutos: Técnica 23' + Oído 12' (no se recorta nunca) + Aplicación 10'.
+
+- **Técnica** es la rutina fija de `bajo/apuntes/rutina-tecnica.md`, igual todos los días; se avanza por la regla de +5 BPM cuando sale limpio, no por día de la semana. Los archivos de día no la detallan: solo la enlazan.
+- **El eje del curso es el oído.** Cada semana tiene una tonalidad y un solo vamp que se graba una vez en la RC-600 y dura toda la semana. Los días repiten más de lo que cambian: la misma idea, un paso más allá.
+- La página de cada día trae solo Oído y Aplicación.
+- Permutaciones y lectura las hace por su cuenta: no se escriben en el curso.
 
 ### Búsqueda
 
