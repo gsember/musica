@@ -25,7 +25,7 @@ Mi kit de 12 / 16 / 22, con parches **Aquarian Deep Vintage** (doble capa) arrib
 
 **Bombo 22"** — arriba (batter, donde pega el pedal) bien flojo a 58 Hz, adelante (reso) a 87 Hz. Si querés más pegada y menos sustain, sumá una almohadita apoyando apenas el batter.
 
-> **La nota base** es el tono del tambor entero (golpe al centro) — sirve solo para confirmar al final, no es lo que igualás lug por lug. Estos valores son con los Deep Vintage de doble capa. **Pendiente:** con el 12 en ~105 Hz, para que haya una cuarta justa entre los toms el 16 tiene que ir a ~79 Hz de centro (hoy está en 75).
+> **La nota base** es el tono del tambor entero (golpe al centro) — sirve solo para confirmar al final, no es lo que igualás lug por lug. Estos valores son con los Deep Vintage de doble capa. El 16 queda en 75 Hz de centro, a propósito. Si algún día querés una cuarta justa exacta con el 12 en ~105, el 16 va a ~79 Hz.
 
 ---
 
