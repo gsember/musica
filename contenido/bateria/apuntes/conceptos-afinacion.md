@@ -18,7 +18,7 @@ El **número** al lado de la nota (el "2" de G2) te dice en qué octava estás, 
 
 Todas son "La", pero cada una al doble de la anterior. Así, un **G2 (Sol2)** es la nota Sol en una octava grave, cerca de `98 Hz` — territorio de tom o de bajo. En resumen: **el Hz es la medida física y la nota es su nombre musical**, dos formas de decir lo mismo. Cuando el afinador dice que tu tom "es un Si2", te dice que su tono fundamental vibra a ~124 Hz.
 
-En tu kit quedaron: tom 12" en `~105 Hz` (entre Sol#2 y La2), tom 16" en `Re2 (75 Hz)` y el bombo bien abajo, cerca de `58 Hz` (≈ La#1).
+En tu kit quedaron: tom 12" en `~105 Hz` (entre Sol#2 y La2), tom 16" en `Mi2 (~80 Hz)` y el bombo bien abajo, cerca de `58 Hz` (≈ La#1).
 
 > **Ojo:** distintos sistemas numeran las octavas un poco distinto, así que no te asustes si una app muestra la misma nota con otro número. Lo que no cambia nunca es la frecuencia en Hz. Y en el bombo la nota es medio difusa, porque suena muy amortiguado: tomala como aproximada.
 

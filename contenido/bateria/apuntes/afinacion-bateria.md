@@ -5,7 +5,7 @@ Mi kit de 12 / 16 / 22, con parches **Aquarian Deep Vintage** (doble capa) arrib
 | Tambor | Arriba · batter | Abajo · reso | Nota base |
 | --- | --- | --- | --- |
 | **Tom 12"** (colgante) | 158 Hz | ~156 Hz | entre Sol#2 y La2 · ~105 Hz |
-| **Tom de piso 16"** (floor tom) | 94 Hz | ~105 Hz (a medir) | Re2 · 75 Hz |
+| **Tom de piso 16"** (floor tom) | 105–107 Hz | sin medir | Mi2 · ~80 Hz |
 | **Bombo 22"** (bass drum) | 58 Hz | 87 Hz | La#1 · 58 Hz |
 
 ## Cómo llegar a esos valores
@@ -21,11 +21,11 @@ Mi kit de 12 / 16 / 22, con parches **Aquarian Deep Vintage** (doble capa) arrib
 
 **Tom 12"** — arriba todos los lugs a 158 Hz, abajo ~156 Hz (reso ≈ batter). Centro en ~105 Hz. Historia: con el reso a 181 Hz (relación 1,30, la que propone Drum Bot) sonaba **a lata**; en Sol2 (~94–100 Hz de centro) quedaba flojo. Subiendo el batter quedó mejor.
 
-**Tom de piso 16"** — arriba 94 Hz, centro en 75 Hz. El reso falta medirlo: apuntale a ~105 Hz para mantener la misma relación que el 12 (×1,12). Si da 120 o más, aflojalo, que suena a lata.
+**Tom de piso 16"** — arriba 105–107 Hz, centro en ~80 Hz. El reso falta medirlo: si suena a lata, bajalo cerca del batter, como en el 12.
 
 **Bombo 22"** — arriba (batter, donde pega el pedal) bien flojo a 58 Hz, adelante (reso) a 87 Hz. Si querés más pegada y menos sustain, sumá una almohadita apoyando apenas el batter.
 
-> **La nota base** es el tono del tambor entero (golpe al centro) — sirve solo para confirmar al final, no es lo que igualás lug por lug. Estos valores son con los Deep Vintage de doble capa. El 16 queda en 75 Hz de centro, a propósito. Si algún día querés una cuarta justa exacta con el 12 en ~105, el 16 va a ~79 Hz.
+> **La nota base** es el tono del tambor entero (golpe al centro) — sirve solo para confirmar al final, no es lo que igualás lug por lug. Estos valores son con los Deep Vintage de doble capa. **Entre los toms hay una cuarta** (105/80). Si movés uno, mové el otro para mantenerla.
 
 ---
 
