@@ -18,7 +18,7 @@ El **número** al lado de la nota (el "2" de G2) te dice en qué octava estás, 
 
 Todas son "La", pero cada una al doble de la anterior. Así, un **G2 (Sol2)** es la nota Sol en una octava grave, cerca de `98 Hz` — territorio de tom o de bajo. En resumen: **el Hz es la medida física y la nota es su nombre musical**, dos formas de decir lo mismo. Cuando el afinador dice que tu tom "es un Si2", te dice que su tono fundamental vibra a ~124 Hz.
 
-En tu kit quedaron: tom 12" en `Sol2 (~100 Hz)`, tom 16" en `Re2 (75 Hz)` y el bombo bien abajo, cerca de `58 Hz` (≈ La#1).
+En tu kit quedaron: tom 12" en `~105 Hz` (entre Sol#2 y La2), tom 16" en `Re2 (75 Hz)` y el bombo bien abajo, cerca de `58 Hz` (≈ La#1).
 
 > **Ojo:** distintos sistemas numeran las octavas un poco distinto, así que no te asustes si una app muestra la misma nota con otro número. Lo que no cambia nunca es la frecuencia en Hz. Y en el bombo la nota es medio difusa, porque suena muy amortiguado: tomala como aproximada.
 
@@ -50,6 +50,6 @@ La parte musical: cuando bajás por los toms en un redoble, esos golpes son **no
 
 Un **intervalo** es la distancia entre dos notas. Los que mejor funcionan entre toms son la **cuarta** (Do → Fa) y la **quinta** (Do → Sol), saltos estables y sonoros; en kits con muchos toms muy juntos a veces se usa una **tercera** (salto más chico). La idea es que el salto entre un tom y el siguiente sea **siempre parecido**, así la batería suena como un instrumento afinado y no como tres cosas sueltas.
 
-En tu caso, con dos toms (12" y 16") de bastante diferencia de tamaño, el salto entre el Sol2 y el Re2 es una **cuarta justa**: un contraste claro agudo–grave entre el colgante y el de piso, que es justo lo que querés con pocos toms.
+En tu caso, con dos toms (12" y 16") de bastante diferencia de tamaño, la idea es que el salto entre el 12 y el 16 sea una **cuarta justa**: un contraste claro agudo–grave entre el colgante y el de piso, que es justo lo que querés con pocos toms.
 
-> **Extra que evita confusión:** ¿por qué el afinador marca `139 Hz` en el tom de 12" pero su nota es `Sol2 (~100 Hz)`? Son dos cosas distintas. Golpeando **al lado de un tornillo** excitás una vibración local y aguda del parche (los 139 Hz, lo que igualás entre bulones). Golpeando **al centro** suena el tambor entero con su tono fundamental (~100 Hz, el Sol2). Los números de lug siempre son más altos que la nota: los de lug sirven para dejar el parche parejo; la fundamental es el resultado musical que escuchás.
+> **Extra que evita confusión:** ¿por qué el afinador marca `158 Hz` en el tom de 12" pero su centro da `~105 Hz`? Son dos cosas distintas. Golpeando **al lado de un tornillo** excitás una vibración local y aguda del parche (los 158 Hz, lo que igualás entre bulones). Golpeando **al centro** suena el tambor entero con su tono fundamental (~105 Hz). Los números de lug siempre son más altos que la nota: los de lug sirven para dejar el parche parejo; la fundamental es el resultado musical que escuchás.
