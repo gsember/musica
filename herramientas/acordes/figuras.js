@@ -41,9 +41,13 @@ var Figuras = (function () {
   // Nombre de una nota según su grado: la tercera menor de Do es Mi♭, no Re♯.
   // Si daría un nombre rebuscado (doble alteración, Mi♯, Do♭), usa el común.
   function nombreNota(raiz, grado) {
-    var g = GRADOS[grado];
-    var alt = (raiz + g.s) % 12;
-    var letra = (LETRA_RAIZ[raiz] + g.l) % 7;
+    return nombrar(raiz, GRADOS[grado].s, GRADOS[grado].l);
+  }
+
+  // Lo mismo para cualquier distancia: semitonos y letras desde la fundamental.
+  function nombrar(raiz, semitonos, letras) {
+    var alt = (raiz + semitonos) % 12;
+    var letra = (LETRA_RAIZ[raiz] + letras) % 7;
     var dif = ((alt - ALTURAS[letra] + 18) % 12) - 6;
     if (dif === 0) return LETRAS[letra];
     if (Math.abs(dif) > 1 || ALTURAS.indexOf(alt) !== -1) return NOTAS[alt];
@@ -55,6 +59,9 @@ var Figuras = (function () {
     var t = (raiz - CUERDAS[0].alt + 12) % 12;
     return t < 5 ? t + 12 : t;
   }
+
+  // Grabación de la fundamental en el bajo, en ese traste de la cuerda Mi (al aire = MIDI 28).
+  function bajo(traste) { return 'bajo/' + (28 + traste) + '.mp3'; }
 
   // Notas de la figura, de la cuerda más grave a la más aguda. null = no se toca.
   function notas(raiz, idTipo, base) {
@@ -109,5 +116,5 @@ var Figuras = (function () {
     return s + '</svg>';
   }
 
-  return { NOTAS: NOTAS, TIPOS: TIPOS, tipo: tipo, notas: notas, svg: svg, trasteRaiz: trasteRaiz };
+  return { ULTIMO: 22, NOTAS: NOTAS, TIPOS: TIPOS, tipo: tipo, notas: notas, svg: svg, trasteRaiz: trasteRaiz, nombrar: nombrar, bajo: bajo };
 })();

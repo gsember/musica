@@ -49,15 +49,57 @@
 }
 .opcion{display:flex;align-items:center;gap:.6rem;min-height:var(--toque);margin-bottom:.5rem}
 .opcion input{width:1.4rem;height:1.4rem;accent-color:var(--accent)}
-section h2,#otra h2{font-size:1.15rem;font-weight:600;margin:1.25rem 0 .75rem}
+section h2{font-size:1.15rem;font-weight:600;margin:1.25rem 0 .75rem}
 .opciones{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .opciones.notas{grid-template-columns:repeat(4,1fr);margin-top:.75rem}
 .opciones .boton{min-height:3.6rem;font-size:1.1rem;text-transform:none;letter-spacing:0;padding:.5rem .25rem}
-#referencia{width:100%;margin-top:.75rem}
+
 .veredicto{margin-top:.75rem;padding:.6rem .9rem;background:var(--paper);border-left:4px solid;font-weight:600}
 .veredicto.bien{color:var(--hecho)}
 .veredicto.mal{color:#a12b2b}
 #siguiente{width:100%;min-height:4rem;font-size:1.1rem;margin-top:1rem}
-#comparar{display:flex;flex-direction:column;gap:.6rem;margin-top:.75rem}
-#comparar .boton{text-transform:none;letter-spacing:0;font-size:1rem}
 #sugerencia .boton{width:100%;margin-top:.75rem}
+
+/* progresiones */
+#eleccion .campo{display:block;margin-bottom:.75rem}
+.tempo{display:grid;grid-template-columns:4rem 1fr 4rem;gap:.6rem;align-items:center;text-align:center}
+.tempo .boton{font-size:1.5rem;padding:0}
+.tempo output{font-size:1.3rem;font-weight:600}
+.compases{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}
+.compases li{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:4rem;
+  background:var(--paper);border:1px solid var(--rule);border-radius:2px;text-align:center;
+}
+.compases b{font-size:1.05rem;line-height:1.2}
+.compases small{color:var(--muted);min-height:1.2em}
+.compases .activo{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.compases .activo small{color:var(--paper)}
+.doble{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.75rem}
+.doble .boton{text-transform:none;letter-spacing:0;font-size:.95rem}
+.solapas a{font-size:.92rem;text-align:center;line-height:1.2}
+
+.principal{display:grid;grid-template-columns:auto 1fr;gap:.6rem}
+.principal .secundario{text-transform:none;letter-spacing:0;font-size:1rem}
+.principal .secundario:disabled{opacity:.45}
+
+.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.triple .boton{min-height:4rem;font-size:1rem;letter-spacing:0;text-transform:none;padding:.5rem .25rem}
+.triple .boton:disabled{opacity:.5}
+#comparar .boton,#grados .boton{flex-direction:column}
+.opciones small{font-weight:400;font-size:.8rem;color:var(--muted)}
+.opciones .errado{color:#a12b2b;border-color:#a12b2b;text-decoration:line-through}
+#marcador{margin-bottom:.75rem;font-weight:600;font-size:.95rem}
+#marcador{margin-top:.75rem}
+#grados{margin:.75rem 0}
+.selector{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:1rem;border:1px solid var(--ink);border-radius:2px}
+.selector a{display:flex;align-items:center;justify-content:center;min-height:var(--toque);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.selector a[aria-current]{background:var(--ink);color:var(--paper)}
+.camino{list-style:none;display:flex;gap:.35rem}
+.camino li{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.5rem .15rem;background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.camino b{font-size:1.1rem}
+.camino small{font-size:.72rem;line-height:1.25;color:var(--muted)}
+.camino li:nth-child(2){border-color:var(--accent);border-width:2px}
+.selector a{text-align:center;line-height:1.15}
+.compases li.falta{border:2px solid var(--accent)}
+#final{margin:.75rem 0}
+#resultado + .tempo,#paso ~ .tempo{margin-top:1.25rem}

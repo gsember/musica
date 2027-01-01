@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>Acordes — Función</title>
+<link rel="stylesheet" href="../../css/fuentes.css">
+<link rel="stylesheet" href="../../css/estilos.css">
+<link rel="stylesheet" href="acordes.css?v=24">
+</head>
+<body>
+
+<nav class="barra"><a href="../../index.html#/bajo">← Bajo</a></nav>
+
+<main class="contenedor">
+  <div class="solapas">
+    <a href="index.html">Consulta acordes</a>
+    <a href="entrenador.html" aria-current="page">Entrenador</a>
+    <a href="progresiones.html">Para tocar</a>
+  </div>
+  <div class="selector" role="group" aria-label="Qué entrenar">
+    <a href="entrenador.html">Acorde suelto</a>
+    <a href="funcion.html" aria-current="page">Función</a>
+    <a href="completar.html">Progresión</a>
+  </div>
+
+  <div class="menus">
+    <label>Nivel <select id="nivel" autocomplete="off"></select></label>
+    <label>Tono <select id="tono" autocomplete="off"></select></label>
+  </div>
+  <label class="opcion"><input type="checkbox" id="con-nombre" autocomplete="off"> Nombrar también el acorde</label>
+  <p id="marcador"></p>
+
+  <div class="principal">
+    <button class="boton secundario" id="anterior" disabled>← Anterior</button>
+    <button class="boton" id="escuchar" disabled>Escuchar</button>
+  </div>
+  <div class="doble" id="partes" hidden>
+    <button class="boton secundario" id="solo-tonica"></button>
+    <button class="boton secundario" id="solo-acorde"></button>
+  </div>
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+
+  <section id="paso" hidden>
+    <h2>¿Cuál es el acorde misterioso?</h2>
+    <p class="ayuda" id="en-tono"></p>
+    <div class="opciones" id="grados"></div>
+  </section>
+
+  <p class="veredicto" id="veredicto" role="status" hidden></p>
+
+  <section id="paso-nombre" hidden>
+    <h2 id="pregunta-nombre"></h2>
+    <p class="ayuda" id="ayuda-nombre"></p>
+    <div class="opciones notas" id="nombres"></div>
+  </section>
+
+  <p class="veredicto" id="veredicto-nombre" role="status" hidden></p>
+
+  <section id="resultado" hidden>
+    <h1 id="titulo"></h1>
+    <p id="que-hace"></p>
+    <button class="boton" id="siguiente">Siguiente</button>
+    <h2>La vuelta a casa</h2>
+    <ol class="camino" id="camino"></ol>
+    <div class="doble">
+      <button class="boton secundario" id="volver">En guitarra</button>
+      <button class="boton secundario" id="volver-bajo">En el bajo</button>
+    </div>
+    <div id="primera" hidden>
+      <h2 id="primera-titulo"></h2>
+      <div class="doble">
+        <button class="boton secundario" id="primera-guitarra">En guitarra</button>
+        <button class="boton secundario" id="primera-bajo">En el bajo</button>
+      </div>
+    </div>
+    <div id="dibujo"></div>
+  </section>
+</main>
+
+<footer class="pie creditos">
+  Guitarra: <a href="https://zenodo.org/records/14963133">Guitar-TECHS</a>, de Pedroza, Abreu, Corey y Roman.
+  Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.
+  Bajo: <a href="https://github.com/sfzinstruments/karoryfer.black-and-blue-basses">Black And Blue Basses</a>, de Karoryfer Samples (CC0).
+  Audios recortados, con el volumen igualado y pasados a MP3.
+</footer>
+
+<script src="figuras.js?v=24"></script>
+<script src="clips.js?v=24"></script>
+<script src="sonido.js?v=24"></script>
+<script src="funcion.js?v=24"></script>
+</body>
+</html>

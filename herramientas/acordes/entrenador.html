@@ -7,7 +7,7 @@
 <title>Acordes — Entrenador</title>
 <link rel="stylesheet" href="../../css/fuentes.css">
 <link rel="stylesheet" href="../../css/estilos.css">
-<link rel="stylesheet" href="acordes.css">
+<link rel="stylesheet" href="acordes.css?v=24">
 </head>
 <body>
 
@@ -15,14 +15,25 @@
 
 <main class="contenedor">
   <div class="solapas">
-    <a href="index.html">Consulta</a>
+    <a href="index.html">Consulta acordes</a>
     <a href="entrenador.html" aria-current="page">Entrenador</a>
+    <a href="progresiones.html">Para tocar</a>
+  </div>
+  <div class="selector" role="group" aria-label="Qué entrenar">
+    <a href="entrenador.html" aria-current="page">Acorde suelto</a>
+    <a href="funcion.html">Función</a>
+    <a href="completar.html">Progresión</a>
   </div>
 
   <label class="campo">Nivel <select id="nivel" autocomplete="off"></select></label>
   <label class="opcion"><input type="checkbox" id="inversiones" autocomplete="off"> Incluir inversiones</label>
 
-  <button class="boton" id="escuchar" disabled>Escuchar</button>
+  <p id="marcador"></p>
+
+  <div class="principal">
+    <button class="boton secundario" id="anterior" disabled>← Anterior</button>
+    <button class="boton" id="escuchar" disabled>Escuchar</button>
+  </div>
   <p class="aviso" id="aviso" role="alert" hidden></p>
 
   <section id="paso-tipo" hidden>
@@ -34,8 +45,11 @@
 
   <section id="paso-nota" hidden>
     <h2>2. ¿Qué nota es?</h2>
-    <p class="ayuda">Buscá la fundamental en el bajo, o compará con Do.</p>
-    <button class="boton secundario" id="referencia">Escuchar Do mayor</button>
+    <p class="ayuda">Buscá la fundamental en tu bajo, o compará con Do.</p>
+    <div class="doble">
+      <button class="boton secundario" id="referencia"></button>
+      <button class="boton secundario" id="referencia-bajo">Do en el bajo</button>
+    </div>
     <div class="opciones notas" id="notas"></div>
   </section>
 
@@ -48,10 +62,9 @@
     <button class="boton" id="siguiente">Siguiente</button>
     <div id="comparar"></div>
     <div id="dibujo"></div>
-    <div id="otra" hidden><h2 id="otra-titulo"></h2><div id="otra-dibujo"></div></div>
   </section>
 
-  <p class="ayuda" id="marcador"></p>
+  <p class="ayuda" id="confusion"></p>
   <div class="aviso" id="sugerencia" hidden>
     <p>Acertaste 18 de los últimos 20 tipos.</p>
     <button class="boton secundario" id="subir">Pasar al nivel siguiente</button>
@@ -61,12 +74,13 @@
 <footer class="pie creditos">
   Guitarra: <a href="https://zenodo.org/records/14963133">Guitar-TECHS</a>, de Pedroza, Abreu, Corey y Roman.
   Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.
+  Bajo: <a href="https://github.com/sfzinstruments/karoryfer.black-and-blue-basses">Black And Blue Basses</a>, de Karoryfer Samples (CC0).
   Audios recortados, con el volumen igualado y pasados a MP3.
 </footer>
 
-<script src="figuras.js"></script>
-<script src="clips.js"></script>
-<script src="sonido.js"></script>
-<script src="entrenador.js"></script>
+<script src="figuras.js?v=24"></script>
+<script src="clips.js?v=24"></script>
+<script src="sonido.js?v=24"></script>
+<script src="entrenador.js?v=24"></script>
 </body>
 </html>

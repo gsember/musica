@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4f1ea">
-<title>Acordes — Consulta</title>
+<title>Acordes — Consulta acordes</title>
 <link rel="stylesheet" href="../../css/fuentes.css">
 <link rel="stylesheet" href="../../css/estilos.css">
-<link rel="stylesheet" href="acordes.css">
+<link rel="stylesheet" href="acordes.css?v=24">
 </head>
 <body>
 
@@ -15,8 +15,9 @@
 
 <main class="contenedor">
   <div class="solapas">
-    <a href="index.html" aria-current="page">Consulta</a>
+    <a href="index.html" aria-current="page">Consulta acordes</a>
     <a href="entrenador.html">Entrenador</a>
+    <a href="progresiones.html">Para tocar</a>
   </div>
   <div class="menus">
     <label>Nota <select id="nota"></select></label>
@@ -24,7 +25,12 @@
   </div>
 
   <h1 id="titulo" aria-live="polite"></h1>
-  <button class="boton" id="escuchar" disabled>Escuchar</button>
+  <div class="triple">
+    <button class="boton" id="guitarra" disabled>Guitarra</button>
+    <button class="boton" id="bajo" disabled>Bajo</button>
+    <button class="boton" id="juntos" disabled>Los dos</button>
+  </div>
+  <p class="ayuda">El bajo toca la fundamental, en el traste del dibujo.</p>
   <p class="aviso" id="aviso" role="alert" hidden></p>
 
   <div id="dibujo"></div>
@@ -37,12 +43,13 @@
 <footer class="pie creditos">
   Guitarra: <a href="https://zenodo.org/records/14963133">Guitar-TECHS</a>, de Pedroza, Abreu, Corey y Roman.
   Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.
+  Bajo: <a href="https://github.com/sfzinstruments/karoryfer.black-and-blue-basses">Black And Blue Basses</a>, de Karoryfer Samples (CC0).
   Audios recortados, con el volumen igualado y pasados a MP3.
 </footer>
 
-<script src="figuras.js"></script>
-<script src="clips.js"></script>
-<script src="sonido.js"></script>
-<script src="consulta.js"></script>
+<script src="figuras.js?v=24"></script>
+<script src="clips.js?v=24"></script>
+<script src="sonido.js?v=24"></script>
+<script src="consulta.js?v=24"></script>
 </body>
 </html>

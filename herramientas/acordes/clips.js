@@ -5,7 +5,7 @@ var Clips = (function () {
   var todos = [];
 
   function cargar() {
-    return fetch('clips.json').then(function (r) {
+    return fetch('clips.json?v=2').then(function (r) {
       if (!r.ok) throw new Error('No se pudo cargar la lista de sonidos');
       return r.json();
     }).then(function (d) { todos = d; });
@@ -28,15 +28,43 @@ var Clips = (function () {
   function inversion(c) { return c.i === 0 ? 0 : c.i < 5 ? 1 : c.i < 9 ? 2 : 3; }
   function forma(c) { return c.a.split('/').pop().split('_')[0]; }
 
-  // El que más se parece a otro: misma inversión, misma forma en la guitarra y altura cercana.
-  // Así, al comparar, cambia lo que se pregunta y no la octava.
+  // Altura de la fundamental, aunque el acorde esté invertido.
+  function altura(c) { return c.n[0] - c.i; }
+
+  // Lo máximo que se puede correr una comparación, en semitonos. Con más, la diferencia
+  // de octava confunde: un La y un Si vecinos no pueden sonar a diez semitonos.
+  var CERCA = 8;
+
+  // El más parecido a otro: primero que esté cerca, después la misma inversión y la misma forma.
   function parecido(raiz, tipo, otro) {
     function distancia(c) {
-      return (inversion(c) === inversion(otro) ? 0 : 20) + (forma(c) === forma(otro) ? 0 : 4) +
-        Math.abs(c.n[0] - otro.n[0]) + Math.abs(c.n[c.n.length - 1] - otro.n[otro.n.length - 1]);
+      var d = Math.abs(altura(c) - altura(otro));
+      return (d > CERCA ? 100 : 0) + (inversion(c) === inversion(otro) ? 0 : 20) + d +
+        (forma(c) === forma(otro) ? 0 : 0.5);
     }
     return buscar(raiz, tipo, true).sort(function (a, b) { return distancia(a) - distancia(b); })[0];
   }
 
-  return { cargar: cargar, buscar: buscar, tipico: tipico, parecido: parecido };
+  // ¿Se puede comparar con cualquier respuesta posible sin cambiar de octava?
+  function comparable(c, tipos) {
+    return tipos.every(function (t) {
+      for (var r = 0; r < 12; r++) {
+        if (Math.abs(altura(parecido(r, t, c)) - altura(c)) > CERCA) return false;
+      }
+      return true;
+    });
+  }
+
+  // Las mismas fundamentales en el bajo (trastes de la cuerda Mi), con los mismos saltos:
+  // si la guitarra sube, el bajo sube. Toda la línea se corre de octava junta si no entra.
+  function trastes(clips) {
+    var casa = Figuras.trasteRaiz(clips[0].r), lineas = [casa, casa - 12, casa + 12].map(function (base) {
+      return clips.map(function (c) { return base + altura(c) - altura(clips[0]); });
+    });
+    return lineas.filter(function (l) {
+      return l.every(function (t) { return t >= 0 && t <= Figuras.ULTIMO; });
+    })[0] || lineas[0];
+  }
+
+  return { trastes: trastes, cargar: cargar, buscar: buscar, tipico: tipico, parecido: parecido, comparable: comparable };
 })();
