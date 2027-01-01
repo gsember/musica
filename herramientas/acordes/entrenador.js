@@ -342,7 +342,10 @@
     window.scrollTo(0, 0);
   });
   $('referencia').addEventListener('click', function () { tocar(Clips.parecido(0, actual.t, actual)); });
-  $('referencia-bajo').addEventListener('click', function () { sonar(Figuras.bajo(Figuras.trasteRaiz(0))); });
+  // El Do del bajo queda del mismo lado que el de la guitarra: arriba o abajo de la nota buscada.
+  $('referencia-bajo').addEventListener('click', function () {
+    sonar(Figuras.bajo(Clips.trastes([actual, Clips.parecido(0, actual.t, actual)])[1]));
+  });
   $('nivel').addEventListener('change', function () { nivel = Number($('nivel').value); reiniciar(); });
   $('inversiones').addEventListener('change', reiniciar);
   $('subir').addEventListener('click', function () {
