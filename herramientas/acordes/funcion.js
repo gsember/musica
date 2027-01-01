@@ -165,8 +165,10 @@
   function pintar(ultimo) {
     var q = preguntas[pos];
     $('anterior').disabled = pos < 1;
-    $('marcador').textContent = 'Al primer intento: ' + (cuenta.nombres ? 'grado ' : '') + cuenta.bien + '/' + cuenta.total +
-      (cuenta.nombres ? ' · nombre ' + cuenta.nombreBien + '/' + cuenta.nombres : '');
+    $('marcador').textContent = Entrenar.marcador(cuenta) +
+      (cuenta.nombres ? ' · nombre: ' + cuenta.nombreBien : '');
+    Entrenar.cierre(cuenta, q && (q.paso === 'lista' || q.errados.length || q.erradosNombre.length), pos === preguntas.length - 1);
+    $('reiniciar').hidden = !cuenta.total;
     $('partes').hidden = !q;
     $('paso').hidden = !q || q.paso !== 'grado';
     $('paso-nombre').hidden = !q || q.paso !== 'nombre';
@@ -266,10 +268,12 @@
     try { localStorage.setItem(CLAVE, JSON.stringify({ nivel: $('nivel').value, tono: $('tono').value, conNombre: $('con-nombre').checked })); } catch (e) { /* sin recordar */ }
     Sonido.parar();
     preguntas = []; pos = -1; bolsa = [];
+    cuenta = { bien: 0, total: 0, nombreBien: 0, nombres: 0 };
     pintar();
   }
   $('nivel').addEventListener('change', cambiar);
   $('tono').addEventListener('change', cambiar);
+  Entrenar.botones(cambiar);
   $('con-nombre').addEventListener('change', cambiar);
 
   try {

@@ -45,6 +45,24 @@ var Clips = (function () {
     return buscar(raiz, tipo, true).sort(function (a, b) { return distancia(a) - distancia(b); })[0];
   }
 
+  // Grabaciones de una nota en un tipo, agrupadas por altura e inversión. Sólo los grupos donde también
+  // están todos los otros tipos. El aumentado es simétrico y no tiene inversiones: se le pide sólo la altura.
+  function lugares(raiz, tipos, conInversiones, tipo) {
+    function clave(c) { return altura(c) + '/' + inversion(c); }
+    var grupos = {};
+    tipos.forEach(function (t) {
+      buscar(raiz, t, conInversiones).forEach(function (c) {
+        var g = grupos[clave(c)] = grupos[clave(c)] || { alto: altura(c) };
+        (g[t] = g[t] || []).push(c);
+      });
+    });
+    return Object.keys(grupos).map(function (k) { return grupos[k]; }).filter(function (g) {
+      return g[tipo] && tipos.every(function (t) {
+        return g[t] || (t === 'aug' && buscar(raiz, t).some(function (c) { return altura(c) === g.alto; }));
+      });
+    }).map(function (g) { return g[tipo]; });
+  }
+
   // ¿Se puede comparar con cualquier respuesta posible sin cambiar de octava?
   function comparable(c, tipos) {
     return tipos.every(function (t) {
@@ -66,5 +84,5 @@ var Clips = (function () {
     })[0] || lineas[0];
   }
 
-  return { trastes: trastes, cargar: cargar, buscar: buscar, tipico: tipico, parecido: parecido, comparable: comparable };
+  return { lugares: lugares, trastes: trastes, cargar: cargar, buscar: buscar, tipico: tipico, parecido: parecido, comparable: comparable };
 })();

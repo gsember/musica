@@ -2,22 +2,27 @@
 var Sonido = (function () {
   'use strict';
   var JUNTOS = 0.56;   // guitarra y bajo a la vez, sin saturar
+  var ESPERA = 10000;   // lo máximo que se espera un archivo antes de avisar, en milisegundos
   var ctx = null, cache = {}, actual = null, pedido = 0;
 
   function contexto() {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') ctx.resume();
     return ctx;
   }
 
   function cargar(ruta) {
     if (!cache[ruta]) {
-      cache[ruta] = fetch(ruta).then(function (r) {
+      var bajada = fetch(ruta).then(function (r) {
         if (!r.ok) throw new Error('No se pudo bajar ' + ruta);
         return r.arrayBuffer();
       }).then(function (b) {
         return new Promise(function (ok, mal) { contexto().decodeAudioData(b, ok, mal); });
       });
+      // Si la conexión se cuelga, avisar y dejar que se pueda volver a pedir.
+      cache[ruta] = Promise.race([bajada, new Promise(function (ok, mal) {
+        setTimeout(function () { mal(new Error('Tardó demasiado: ' + ruta)); }, ESPERA);
+      })]);
       cache[ruta].catch(function () { delete cache[ruta]; });
     }
     return cache[ruta];
@@ -37,9 +42,9 @@ var Sonido = (function () {
   function lanzar(rutas, nivel, preparar) {
     var mio = ++pedido;
     contexto();
+    parar();   // ya mismo: si lo nuevo tarda en cargar, que no siga sonando lo de la pregunta anterior
     return Promise.all(rutas.map(cargar)).then(function (bufs) {
       if (mio !== pedido) return;
-      parar();
       var g = ctx.createGain(), t = ctx.currentTime;
       g.gain.setValueAtTime(nivel, t);
       g.connect(ctx.destination);
@@ -63,16 +68,19 @@ var Sonido = (function () {
   }
 
   // Una después de otra: cada una dura `pausa` segundos, menos la última, que suena entera.
+  // pausa puede ser una lista, con lo que dura cada una.
   function seguidos(rutas, pausa) {
+    var inicio = [0];
+    rutas.forEach(function (r, i) { inicio.push(inicio[i] + (Array.isArray(pausa) ? pausa[i] || 0 : pausa)); });
     return lanzar(rutas, 1, function (f, g, i, t) {
-      var corte = ctx.createGain(), fin = t + (i + 1) * pausa;
+      var corte = ctx.createGain(), fin = t + inicio[i + 1];
       if (i < rutas.length - 1) {
         corte.gain.setValueAtTime(1, fin - 0.08);
         corte.gain.linearRampToValueAtTime(0, fin);
       }
       f.connect(corte);
       corte.connect(g);
-      f.start(t + i * pausa);
+      f.start(t + inicio[i]);
       if (i < rutas.length - 1) f.stop(fin + 0.01);
     });
   }

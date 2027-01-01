@@ -29,6 +29,7 @@
     ['5: tono menor: + VI, VII', MENOR, ['i', 'iv', 'V', 'VI', 'VII'], ['VI', 'VII']]
   ];
   var CLAVE = 'acordes-completar-v1';
+  var RONDA = 21;   // siete vueltas de tres acordes
 
   // Cada pregunta: nivel, tono, compases, falta (el que se pregunta), errados (en ese compás).
   var preguntas = [], pos = -1, bolsa = [], bpm = 80, suena = -1;
@@ -97,10 +98,21 @@
     pintar(bien ? '' : g);
   }
 
+  // Después de un error se puede seguir: se muestra el acorde que era y se pregunta el próximo compás.
+  function saltear(q) {
+    var era = q.compases[q.falta].grado;
+    q.falta++;
+    q.errados = [];
+    pintar();
+    if (q.falta < q.compases.length) Entrenar.decir('veredicto', false, 'Era ' + era + '.');
+  }
+
   function pintar(errado) {
     var q = preguntas[pos], lista = q && q.falta === q.compases.length;
     $('anterior').disabled = pos < 1;
-    $('marcador').textContent = 'Al primer intento: ' + cuenta.bien + '/' + cuenta.total;
+    $('marcador').textContent = Entrenar.marcador(cuenta, RONDA);
+    Entrenar.cierre(cuenta, lista || (q && q.errados.length), lista && pos === preguntas.length - 1, RONDA);
+    $('reiniciar').hidden = !cuenta.total;
     $('paso').hidden = !q || lista;
     $('resultado').hidden = !lista;
     $('veredicto').hidden = !errado && !lista;
@@ -151,6 +163,8 @@
     ir();
   });
   $('siguiente').addEventListener('click', function () {
+    var q = preguntas[pos];
+    if (q.falta < q.compases.length) { saltear(q); return; }
     if (pos < preguntas.length - 1) pos++;
     else nueva();
     ir();
@@ -168,10 +182,12 @@
     try { localStorage.setItem(CLAVE, JSON.stringify({ nivel: $('nivel').value, tono: $('tono').value })); } catch (e) { /* sin recordar */ }
     banda.parar();
     preguntas = []; pos = -1; bolsa = [];
+    cuenta = { bien: 0, total: 0 };
     pintar();
   }
   $('nivel').addEventListener('change', cambiar);
   $('tono').addEventListener('change', cambiar);
+  Entrenar.botones(cambiar);
 
   try {
     var d = JSON.parse(localStorage.getItem(CLAVE)) || {};

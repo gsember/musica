@@ -72,7 +72,7 @@ El uso real es: el teléfono o una tablet apoyados en un atril, mientras se toca
 │
 ├── herramientas/
 │   ├── lectura/            NO TOCAR
-│   └── acordes/            Consulta, entrenador (acorde suelto, función, progresión) y vueltas para tocar, con audios en MP3
+│   └── acordes/            Consulta, entrenador (nota, acorde suelto, función, progresión) y vueltas para tocar, con audios en MP3
 │
 ├── js/
 │   ├── app.js              Ruteo y render
@@ -134,7 +134,7 @@ Notas de la clase: prestar atención al apagado de la mano derecha.
 
 No hay registro de progreso en el sitio (rúbricas, aciertos, exportaciones). Existió y se sacó a pedido: la página tiene que ser ágil. El seguimiento se anota en texto libre, fuera del sitio. No volver a agregarlo sin que se pida.
 
-Única excepción, pedida: el entrenador de `herramientas/acordes/` recuerda en el teléfono el nivel, las inversiones y las últimas respuestas de cada tipo, para repetir más lo que se confunde; función recuerda nivel, tono y si se nombra el acorde; completar la progresión, nivel y tono. Sin historial, puntajes ni exportación.
+Única excepción, pedida: el entrenador de `herramientas/acordes/` recuerda en el teléfono el nivel, las inversiones y las últimas respuestas de cada tipo, para repetir más lo que se confunde; nota recuerda nivel y tono; función, nivel, tono y si se nombra el acorde; completar la progresión, nivel y tono. Sin historial, puntajes ni exportación.
 
 ### Sesión diaria del curso
 

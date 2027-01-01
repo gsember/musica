@@ -1,15 +1,20 @@
-/* Entrenador: suena un acorde y se contesta en dos pasos, primero el tipo y después la nota.
+/* Acorde suelto: suena un acorde y se dice de qué tipo es. Los primeros niveles usan siempre la
+   misma nota, así lo único que cambia es el tipo. Se sigue probando hasta acertar; cuenta el primer intento.
    En el teléfono se recuerdan sólo el nivel, las inversiones y las últimas respuestas de cada tipo,
    para repetir más lo que se confunde. No hay historial ni puntajes, a propósito. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  var FIJA = 9;   // La: la nota de los niveles con fija
   var NIVELES = [
-    ['maj', 'min'],
-    ['maj', 'min', '7'],
-    ['maj', 'min', '7', 'maj7', 'm7'],
-    ['maj', 'min', '7', 'maj7', 'm7', 'dim', 'aug'],
-    ['maj', 'min', '7', 'maj7', 'm7', 'dim', 'aug', 'm7b5']
+    { tipos: ['maj', 'min'], fija: true },
+    { tipos: ['maj', 'min', '7'], fija: true },
+    { tipos: ['maj', 'min', '7'] },
+    { tipos: ['maj', 'min', '7', 'maj7'] },
+    { tipos: ['maj', 'min', '7', 'maj7', 'm7'] },
+    { tipos: ['maj', 'min', '7', 'maj7', 'm7', 'dim'] },
+    { tipos: ['maj', 'min', '7', 'maj7', 'm7', 'dim', 'aug'] },
+    { tipos: ['maj', 'min', '7', 'maj7', 'm7', 'dim', 'aug', 'm7b5'] }
   ];
   var SUENA = {
     maj: 'Abierto y estable.',
@@ -21,34 +26,28 @@
     aug: 'Estirado, como suspendido.',
     m7b5: 'Oscuro e inestable, más lleno que el disminuido.'
   };
+  // Con cuál se compara cada tipo: el que difiere en una sola nota. Si no está en el nivel, el siguiente.
+  var VECINOS = { maj: ['min'], min: ['maj'], '7': ['maj7', 'maj'], maj7: ['7'], m7: ['7'], dim: ['min'], aug: ['maj'], m7b5: ['m7'] };
   var BAJO = { 3: 'la tercera', 4: 'la tercera', 6: 'la quinta', 7: 'la quinta', 10: 'la séptima', 11: 'la séptima' };
+  var CLAVE = 'acordes-entrenador-v2', MEMORIA = 12;
+  var PAUSA = 1.8, PASO = 1;   // segundos entre acordes, y entre notas del bajo
 
-  // elegido y notaElegida son las primeras respuestas: las que cuentan. Después se puede
-  // seguir probando hasta acertar. resuelto: ya acertó el tipo y está buscando la nota.
-  var nivel = 0, actual = null, elegido = null, notaElegida = null, resuelto = false, proximo = null;
-  // Preguntas ya contestadas, para poder volver. pos: cuál se está viendo (null = la que está en curso).
-  var hechas = [], pos = null, pendiente = null;
-  var bolsa = [], recientes = [], ultimos = [];
+  // Cada pregunta: clip (grabación), primera respuesta, errados, y lista cuando ya se acertó.
+  var nivel = 0, preguntas = [], pos = -1, proximo = null;
+  var bolsa = [], recientes = [];
   var porTipo = {};   // tipo que sonó -> últimas respuestas dadas
-  var CLAVE = 'acordes-entrenador-v1', MEMORIA = 12;
-  var cuenta = { total: 0, tipo: 0, notas: 0, nota: 0 };
+  var cuenta = { bien: 0, total: 0 };
 
-  NIVELES.forEach(function (ts, i) {
-    var nombres = ts.map(function (t) { return Figuras.tipo(t).nombre; });
-    var nuevos = i ? nombres.slice(NIVELES[i - 1].length) : nombres;
-    $('nivel').add(new Option((i + 1) + ': ' + (i ? '+ ' : '') + nuevos.join(', '), i));
+  NIVELES.forEach(function (n, i) {
+    var previo = i ? NIVELES[i - 1].tipos : [];
+    var nuevos = n.tipos.filter(function (t) { return previo.indexOf(t) === -1; });
+    var texto = nuevos.length ? (i ? '+ ' : '') + nuevos.map(function (t) { return Figuras.tipo(t).nombre; }).join(', ') : 'los mismos';
+    if (n.fija) texto += ', siempre en ' + Figuras.NOTAS[FIJA];
+    else if (i && NIVELES[i - 1].fija) texto += ', con cualquier nota';
+    $('nivel').add(new Option((i + 1) + ': ' + texto, i));
   });
 
   function azar(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
-
-  function boton(texto, clase, accion) {
-    var b = document.createElement('button');
-    b.className = 'boton ' + clase;
-    b.textContent = texto;
-    b.addEventListener('click', accion);
-    return b;
-  }
-
   function nombre(raiz, tipo) { return Figuras.NOTAS[raiz] + ' ' + Figuras.tipo(tipo).nombre; }
 
   // --- memoria
@@ -79,7 +78,7 @@
   // La confusión más repetida del nivel, si pasó al menos tres veces.
   function confusion() {
     var mejor = null;
-    NIVELES[nivel].forEach(function (t) {
+    NIVELES[nivel].tipos.forEach(function (t) {
       var n = {};
       errores(t).forEach(function (x) {
         n[x] = (n[x] || 0) + 1;
@@ -91,273 +90,186 @@
 
   // --- qué acorde toca
 
-  // Cada vuelta trae todos los tipos del nivel una vez, más una repetición del que más falla.
-  // Así el reparto es casi parejo y no se puede acertar por costumbre.
+  // Cada vuelta trae todos los tipos la misma cantidad de veces, más una repetición del que más falla.
+  // Son ocho o más por vuelta: con menos, el último se adivina por descarte.
   function sacarTipo() {
     if (!bolsa.length) {
-      bolsa = NIVELES[nivel].slice();
-      var peor = null, tasa = 0.25;
-      bolsa.forEach(function (t) {
+      var tipos = NIVELES[nivel].tipos, peor = null, tasa = 0.25;
+      while (bolsa.length < 8) bolsa = bolsa.concat(tipos);
+      tipos.forEach(function (t) {
         var total = (porTipo[t] || []).length, mal = errores(t).length;
         if (total >= 4 && mal / total > tasa) { peor = t; tasa = mal / total; }
       });
-      // Con dos tipos, repetir uno lo haría adivinable.
-      if (peor && bolsa.length > 2) bolsa.push(peor);
+      if (peor) bolsa.push(peor);
     }
     return bolsa.splice(Math.floor(Math.random() * bolsa.length), 1)[0];
   }
 
+  // Sólo alturas e inversiones en las que están grabados todos los tipos del nivel: así la octava
+  // no delata la respuesta, y siempre se puede comparar cambiando nada más que el tipo.
   function sortear() {
-    var t = sacarTipo(), opciones = [], intentos = 0;
-    while (!opciones.length && intentos++ < 50) {
-      opciones = Clips.buscar(Math.floor(Math.random() * 12), t, $('inversiones').checked)
-        .filter(function (c) { return recientes.indexOf(c.a) === -1 && Clips.comparable(c, NIVELES[nivel]); });
-    }
-    var c = azar(opciones);
+    var n = NIVELES[nivel], t = sacarTipo(), c, intentos = 0;
+    do {
+      var raiz = n.fija ? FIJA : Math.floor(Math.random() * 12);
+      c = azar(azar(Clips.lugares(raiz, n.tipos, $('inversiones').checked, t)));
+    } while (recientes.slice(n.fija ? -3 : -20).indexOf(c.a) !== -1 && intentos++ < 50);
     recientes.push(c.a);
     if (recientes.length > 20) recientes.shift();
     return c;
   }
 
-  // --- pantalla
+  function nueva() {
+    preguntas.push({ clip: proximo || sortear(), primera: null, errados: [], lista: false });
+    proximo = null;
+    pos = preguntas.length - 1;
+  }
+
+  // --- sonido
 
   function avisar(texto) {
     $('aviso').textContent = texto || '';
     $('aviso').hidden = !texto;
   }
 
-  function tocar(c) { return sonar(c.a); }
-
-  function sonar(rutas) {
+  function sonar(rutas, pausa) {
     avisar();
-    return Sonido.tocar(rutas).catch(function () {
-      avisar('No se pudo cargar el sonido. Revisá la conexión y tocá Escuchar de nuevo.');
+    Sonido.seguidos([].concat(rutas), pausa || 0).catch(function () {
+      avisar('No se pudo cargar el sonido. Revisá la conexión y probá de nuevo.');
     });
   }
 
-  function mostrar(ids) {
-    ['paso-tipo', 'veredicto-tipo', 'paso-nota', 'veredicto-nota', 'resultado'].forEach(function (id) {
-      $(id).hidden = ids.indexOf(id) === -1;
-    });
+  // El mismo acorde en otro tipo: misma nota, misma octava.
+  function enTipo(q, t) { return Clips.parecido(q.clip.r, t, q.clip).a; }
+
+  // Con qué se compara: con lo que se contestó mal, o con el más parecido del nivel.
+  function rival(q) {
+    if (q.primera !== q.clip.t) return q.primera;
+    return VECINOS[q.clip.t].filter(function (t) { return NIVELES[nivel].tipos.indexOf(t) !== -1; })[0];
   }
 
-  function veredicto(id, texto, primero) {
-    $(id).className = 'veredicto bien';
-    $(id).textContent = '✓ ' + texto + (primero ? ' Primero dijiste ' + primero + '.' : '');
-  }
+  function tercera(q) { return Figuras.tipo(q.clip.t).figura[3][1] === '3' ? 4 : 3; }
 
-  function nueva() {
-    actual = proximo || sortear();
-    proximo = null;
-    elegido = notaElegida = null;
-    resuelto = false;
-    pos = null;
-    pintarAnterior();
-    $('tipos').innerHTML = '';
-    NIVELES[nivel].forEach(function (t) {
-      $('tipos').appendChild(boton(Figuras.tipo(t).nombre, 'secundario', function () { responderTipo(t, this); }));
-    });
-    [].forEach.call($('notas').children, function (b) { b.classList.remove('errado'); });
-    mostrar(['paso-tipo']);
-  }
+  // --- respuestas y pantalla
 
-  // Cambió el nivel o las inversiones: descartar lo sorteado y volver a empezar la pregunta.
-  function reiniciar() {
-    Sonido.parar();
-    guardar();
-    hechas = []; pos = pendiente = null;
-    pintarAnterior();
-    bolsa = []; ultimos = []; actual = proximo = null;
-    $('sugerencia').hidden = true;
-    avisar();
-    mostrar([]);
-  }
-
-  // Suena lo que se eligió. Si no es, queda marcado y se sigue probando.
-  function errar(b, id, texto, c, visibles) {
-    b.classList.add('errado');
-    $(id).className = 'veredicto mal';
-    $(id).textContent = '✗ ' + texto + ' Escuchá la diferencia y probá otra vez.';
-    mostrar(visibles);
-    tocar(c);
-  }
-
-  function responderTipo(t, b) {
-    if (!elegido) {
-      elegido = t;
-      porTipo[actual.t] = (porTipo[actual.t] || []).concat(t).slice(-MEMORIA);
+  function responder(q, t) {
+    var bien = t === q.clip.t;
+    if (!q.primera) {
+      q.primera = t;
+      porTipo[q.clip.t] = (porTipo[q.clip.t] || []).concat(t).slice(-MEMORIA);
       guardar();
       cuenta.total++;
-      if (t === actual.t) cuenta.tipo++;
-      ultimos.push(t === actual.t);
-      if (ultimos.length > 20) ultimos.shift();
+      if (bien) cuenta.bien++;
     }
-    if (t !== actual.t) {
-      errar(b, 'veredicto-tipo', 'No es ' + Figuras.tipo(t).nombre + '.',
-        Clips.parecido(actual.r, t, actual), ['paso-tipo', 'veredicto-tipo']);
-      return;
-    }
-    resuelto = true;
-    decirTipo();
-    mostrar(['veredicto-tipo', 'paso-nota']);
-    contar();
+    if (bien) q.lista = true;
+    else if (q.errados.indexOf(t) === -1) q.errados.push(t);
+    pintar(t);
+    if (!bien) { sonar(enTipo(q, t)); return; }
     // Repetir el correcto sólo después de un error: que sea lo último que queda en el oído.
-    if (elegido !== actual.t) tocar(actual);
-  }
-
-  function responderNota(r, b) {
-    if (notaElegida === null) {
-      notaElegida = r;
-      cuenta.notas++;
-      if (notaBien(r)) cuenta.nota++;
-    }
-    if (!notaBien(r)) {
-      errar(b, 'veredicto-nota', 'No es ' + Figuras.NOTAS[r] + '.',
-        Clips.parecido(r, actual.t, actual), ['veredicto-tipo', 'paso-nota', 'veredicto-nota']);
-      return;
-    }
-    hechas.push({ clip: actual, tipo: elegido, nota: notaElegida });
-    pos = hechas.length - 1;
-    contar();
-    resultado(notaElegida);
-    if (!notaBien(notaElegida)) tocar(actual);
-
+    if (q.errados.length) sonar(q.clip.a);
     // Dejar bajado el próximo, para que no haya espera.
     proximo = sortear();
     Sonido.cargar(proximo.a).catch(function () {});
   }
 
-  // El aumentado es simétrico: sus tres notas pueden ser la fundamental.
-  function notaBien(r) {
-    return actual.t === 'aug' ? (r - actual.r + 12) % 4 === 0 : r === actual.r;
+  // Sólo antes de la primera pregunta: los tipos del nivel, uno detrás de otro, en cada altura que va a salir.
+  function pintarEjemplos(n, antes) {
+    var grupos = antes && n.fija ? Clips.lugares(FIJA, n.tipos, false, n.tipos[0]) : [];
+    $('ejemplos').hidden = !grupos.length;
+    if (!grupos.length) return;
+    $('ejemplos-detalle').textContent = 'En cada altura suena ' + n.tipos.map(function (t) { return nombre(FIJA, t); }).join(' → ') + '.';
+    $('alturas').innerHTML = '';
+    $('alturas').classList.toggle('tres', grupos.length === 3);
+    grupos.sort(function (a, b) { return a[0].n[0] - b[0].n[0]; }).forEach(function (g, i) {
+      $('alturas').appendChild(Entrenar.boton(['Grave', 'Medio', 'Agudo'][i], '', function () {
+        sonar(n.tipos.map(function (t) { return Clips.parecido(FIJA, t, g[0]).a; }), PAUSA);
+      }));
+    });
   }
 
-  function decirTipo() {
-    // La referencia va en el mismo tipo: así lo único que cambia es la nota.
-    $('referencia').textContent = nombre(0, actual.t) + ' en guitarra';
-    veredicto('veredicto-tipo', 'Es ' + Figuras.tipo(actual.t).nombre + '.',
-      elegido !== actual.t && Figuras.tipo(elegido).nombre);
-  }
-
-  // --- volver a preguntas anteriores
-
-  function pintarAnterior() {
-    $('anterior').disabled = pos === null ? !hechas.length : pos === 0;
-  }
-
-  function ver(i) {
-    if (pos === null) pendiente = { clip: actual, tipo: elegido, nota: notaElegida, resuelto: resuelto };
-    pos = i;
-    actual = hechas[i].clip;
-    elegido = hechas[i].tipo;
-    decirTipo();
-    resultado(hechas[i].nota);
-  }
-
-  // Retoma la pregunta que había quedado a medias.
-  function retomar() {
-    actual = pendiente.clip;
-    elegido = pendiente.tipo;
-    notaElegida = pendiente.nota;
-    resuelto = pendiente.resuelto;
-    pendiente = pos = null;
-    pintarAnterior();
-    if (resuelto) decirTipo();
-    mostrar(resuelto ? ['veredicto-tipo', 'paso-nota'] : ['paso-tipo']);
-  }
-
-  function contar() {
-    $('marcador').textContent = 'Al primer intento: tipo ' + cuenta.tipo + '/' + cuenta.total +
-      ' · nota ' + cuenta.nota + '/' + cuenta.notas;
+  function pintar(ultimo) {
+    var q = preguntas[pos], n = NIVELES[nivel];
+    $('nota-fija').hidden = !n.fija;
+    $('escuchar').textContent = q ? 'Escuchar' : 'Empezar';
+    pintarEjemplos(n, !q);
+    $('anterior').disabled = pos < 1;
+    $('marcador').textContent = Entrenar.marcador(cuenta);
+    $('reiniciar').hidden = !cuenta.total;
+    Entrenar.cierre(cuenta, q && q.primera, pos === preguntas.length - 1);
     var c = confusion();
     $('confusion').textContent = c ? 'Últimamente, cuando suena ' + Figuras.tipo(c.era).nombre +
       ' solés decir ' + Figuras.tipo(c.dijo).nombre + '.' : '';
-    var aciertos = ultimos.filter(Boolean).length;
-    $('sugerencia').hidden = !(ultimos.length === 20 && aciertos >= 18 && nivel < NIVELES.length - 1);
-  }
+    $('paso-tipo').hidden = !q || q.lista;
+    $('resultado').hidden = !q || !q.lista;
+    $('veredicto').hidden = true;
+    if (!q) return;
 
-  function resultado(nota) {
-    var bienNota = notaBien(nota);
-    veredicto('veredicto-nota', 'La nota es ' + Figuras.NOTAS[bienNota ? nota : actual.r] + '.',
-      !bienNota && Figuras.NOTAS[nota]);
-    var raiz = bienNota ? nota : actual.r;   // sólo cambia en el aumentado
-    $('titulo').textContent = nombre(raiz, actual.t);
-    $('como-suena').textContent = SUENA[actual.t];
-    $('inversion').hidden = actual.i === 0;
-    $('inversion').textContent = 'La guitarra tocó una inversión: en el bajo está ' + (BAJO[actual.i] || '') +
-      '. La figura de abajo va con la fundamental.';
-    $('dibujo').innerHTML = Figuras.svg(raiz, actual.t, Figuras.trasteRaiz(raiz));
-
-    // Dos grupos: el acorde siempre en guitarra, y la fundamental siempre en el bajo.
-    // El correcto es la misma grabación de la pregunta; el elegido, lo más parecido que haya.
-    $('comparar').innerHTML = '';
-    var erro = elegido !== actual.t || !bienNota;
-    function grupo(titulo) {
-      var h = document.createElement('h2'), d = document.createElement('div');
-      h.textContent = titulo;
-      d.className = 'opciones';
-      $('comparar').appendChild(h);
-      $('comparar').appendChild(d);
-      return function (texto, detalle, ruta) {
-        var b = boton(texto, 'secundario', function () { sonar(ruta); });
-        if (detalle) {
-          var s = document.createElement('small');
-          s.textContent = detalle;
-          b.appendChild(s);
-        }
-        d.appendChild(b);
-      };
+    if (!q.lista) {
+      $('tipos').innerHTML = '';
+      n.tipos.forEach(function (t) {
+        var b = Entrenar.boton(Figuras.tipo(t).nombre, '', function () { responder(q, t); });
+        b.classList.toggle('errado', q.errados.indexOf(t) !== -1);
+        $('tipos').appendChild(b);
+      });
+      if (ultimo) Entrenar.decir('veredicto', false, 'No es ' + Figuras.tipo(ultimo).nombre + '. Escuchá la diferencia y probá otra vez.');
+      return;
     }
-    var guitarra = grupo('Acorde en guitarra');
-    guitarra(nombre(raiz, actual.t), erro && 'correcto', actual.a);
-    if (erro) guitarra(nombre(nota, elegido), 'tu primera respuesta', Clips.parecido(nota, elegido, actual).a);
-    var bajo = grupo('Nota fundamental en el bajo');
-    var trastes = Clips.trastes([actual, Clips.parecido(nota, elegido, actual)]);
-    bajo(Figuras.NOTAS[raiz], !bienNota && 'correcta', Figuras.bajo(trastes[0]));
-    if (!bienNota) bajo(Figuras.NOTAS[nota], 'tu primera respuesta', Figuras.bajo(trastes[1]));
 
-    mostrar(['veredicto-tipo', 'veredicto-nota', 'resultado']);
-    pintarAnterior();
+    var clip = q.clip, erro = q.primera !== clip.t;
+    Entrenar.decir('veredicto', true, 'Es ' + Figuras.tipo(clip.t).nombre + '.' +
+      (erro ? ' Primero dijiste ' + Figuras.tipo(q.primera).nombre + '.' : ''));
+    $('titulo').textContent = nombre(clip.r, clip.t);
+    $('como-suena').textContent = SUENA[clip.t];
+    $('diferencia-detalle').textContent = nombre(clip.r, clip.t) + ' → ' + nombre(clip.r, rival(q));
+    $('notas-detalle').textContent = Figuras.NOTAS[clip.r] + ' → ' + Figuras.nombrar(clip.r, tercera(q), 2);
+    $('inversion').hidden = clip.i === 0;
+    $('inversion').textContent = 'La guitarra tocó una inversión: en el bajo está ' + (BAJO[clip.i] || '') +
+      '. La figura de abajo va con la fundamental.';
+    $('dibujo').innerHTML = Figuras.svg(clip.r, clip.t, Figuras.trasteRaiz(clip.r));
   }
 
   // --- eventos
 
-  Figuras.NOTAS.forEach(function (n, r) {
-    $('notas').appendChild(boton(n, 'secundario', function () { responderNota(r, this); }));
-  });
-  $('escuchar').addEventListener('click', function () {
-    if (!actual) nueva();
-    tocar(actual);
-  });
-  $('siguiente').addEventListener('click', function () {
-    if (pos !== null && pos < hechas.length - 1) ver(pos + 1);
-    else if (pendiente) retomar();
+  function escuchar() { sonar(preguntas[pos].clip.a); }
+
+  // Cambió el nivel o las inversiones, o se pidió: volver a empezar, con la cuenta en cero.
+  function reiniciar() {
+    Sonido.parar();
+    guardar();
+    preguntas = []; pos = -1; proximo = null; bolsa = [];
+    cuenta = { bien: 0, total: 0 };
+    avisar();
+    pintar();
+  }
+
+  function mover(a) {
+    if (a < preguntas.length) pos = a;
     else nueva();
-    tocar(actual);
+    pintar();
+    escuchar();
     window.scrollTo(0, 0);
+  }
+
+  $('escuchar').addEventListener('click', function () {
+    if (pos < 0) { nueva(); pintar(); }
+    escuchar();
   });
-  $('anterior').addEventListener('click', function () {
-    ver(pos === null ? hechas.length - 1 : pos - 1);
-    tocar(actual);
-    window.scrollTo(0, 0);
+  $('siguiente').addEventListener('click', function () { mover(pos + 1); });
+  $('anterior').addEventListener('click', function () { mover(pos - 1); });
+  $('diferencia').addEventListener('click', function () {
+    var q = preguntas[pos];
+    sonar([q.clip.a, enTipo(q, rival(q))], PAUSA);
   });
-  $('referencia').addEventListener('click', function () { tocar(Clips.parecido(0, actual.t, actual)); });
-  // El Do del bajo queda del mismo lado que el de la guitarra: arriba o abajo de la nota buscada.
-  $('referencia-bajo').addEventListener('click', function () {
-    sonar(Figuras.bajo(Clips.trastes([actual, Clips.parecido(0, actual.t, actual)])[1]));
+  $('notas-bajo').addEventListener('click', function () {
+    var q = preguntas[pos], t = Figuras.trasteRaiz(q.clip.r);
+    sonar([t, t + tercera(q)].map(Figuras.bajo), PASO);
   });
   $('nivel').addEventListener('change', function () { nivel = Number($('nivel').value); reiniciar(); });
   $('inversiones').addEventListener('change', reiniciar);
-  $('subir').addEventListener('click', function () {
-    nivel++;
-    $('nivel').value = nivel;
-    reiniciar();
-    window.scrollTo(0, 0);
-  });
+  Entrenar.botones(reiniciar);
 
   recordar();
-  contar();
-  Clips.cargar().then(function () { $('escuchar').disabled = false; }).catch(function () {
+  pintar();
+  Clips.cargar().then(function () { $('escuchar').disabled = false; pintar(); }).catch(function () {
     avisar('No se pudo cargar la lista de sonidos. Revisá la conexión y recargá la página.');
   });
 })();

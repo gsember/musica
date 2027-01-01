@@ -71,6 +71,11 @@
         "archivo": "bajo/apuntes/rutina-tecnica.md",
         "titulo": "Rutina técnica",
         "descripcion": "La misma todos los días: Complete Fingerstyle, Creative Bass y el termómetro. Es el bloque de técnica del curso."
+      },
+      {
+        "archivo": "bajo/apuntes/entrenar-oido.md",
+        "titulo": "Entrenar el oído",
+        "descripcion": "Qué rondas hacer cada día con el Entrenador de acordes, y cuándo pasar de nivel."
       }
     ]
   },

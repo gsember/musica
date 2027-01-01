@@ -58,7 +58,6 @@ section h2{font-size:1.15rem;font-weight:600;margin:1.25rem 0 .75rem}
 .veredicto.bien{color:var(--hecho)}
 .veredicto.mal{color:#a12b2b}
 #siguiente{width:100%;min-height:4rem;font-size:1.1rem;margin-top:1rem}
-#sugerencia .boton{width:100%;margin-top:.75rem}
 
 /* progresiones */
 #eleccion .campo{display:block;margin-bottom:.75rem}
@@ -91,7 +90,7 @@ section h2{font-size:1.15rem;font-weight:600;margin:1.25rem 0 .75rem}
 #marcador{margin-bottom:.75rem;font-weight:600;font-size:.95rem}
 #marcador{margin-top:.75rem}
 #grados{margin:.75rem 0}
-.selector{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:1rem;border:1px solid var(--ink);border-radius:2px}
+.selector{display:grid;grid-template-columns:repeat(4,auto);margin-bottom:1rem;border:1px solid var(--ink);border-radius:2px}
 .selector a{display:flex;align-items:center;justify-content:center;min-height:var(--toque);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
 .selector a[aria-current]{background:var(--ink);color:var(--paper)}
 .camino{list-style:none;display:flex;gap:.35rem}
@@ -103,3 +102,17 @@ section h2{font-size:1.15rem;font-weight:600;margin:1.25rem 0 .75rem}
 .compases li.falta{border:2px solid var(--accent)}
 #final{margin:.75rem 0}
 #resultado + .tempo,#paso ~ .tempo{margin-top:1.25rem}
+.selector a{padding:0 .3rem}
+#tipos,#alturas{margin-top:.75rem}
+.opciones.tres{grid-template-columns:repeat(3,1fr)}
+.detalladas .boton,.ancho{flex-direction:column}
+.detalladas small,.ancho small{font-weight:400;font-size:.8rem;color:var(--muted)}
+.ancho{width:100%;margin-top:.75rem;text-transform:none;letter-spacing:0;font-size:1rem}
+#fin{margin-top:1rem}
+#fin h2{margin:0 0 .25rem}
+#fin .boton{width:100%;margin-top:.75rem}
+#caminata li:nth-child(2){border-color:var(--rule);border-width:1px}
+#caminata li:first-child{border-color:var(--accent);border-width:2px}
+.cuenta{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:var(--toque);margin:.75rem 0}
+.cuenta #marcador{margin:0}
+#reiniciar{min-height:var(--toque);padding:0 .9rem;text-transform:none;letter-spacing:0;font-size:.95rem}
