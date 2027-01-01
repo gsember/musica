@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>Acordes — Consulta</title>
+<link rel="stylesheet" href="../../css/fuentes.css">
+<link rel="stylesheet" href="../../css/estilos.css">
+<link rel="stylesheet" href="acordes.css">
+</head>
+<body>
+
+<nav class="barra"><a href="../../index.html#/bajo">← Bajo</a></nav>
+
+<main class="contenedor">
+  <div class="solapas">
+    <a href="index.html" aria-current="page">Consulta</a>
+    <a href="entrenador.html">Entrenador</a>
+  </div>
+  <div class="menus">
+    <label>Nota <select id="nota"></select></label>
+    <label>Tipo <select id="tipo"></select></label>
+  </div>
+
+  <h1 id="titulo" aria-live="polite"></h1>
+  <button class="boton" id="escuchar" disabled>Escuchar</button>
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+
+  <div id="dibujo"></div>
+  <ul id="detalle"></ul>
+  <p class="ayuda" id="nota-quinta" hidden>La quinta no se toca: con la tercera y la séptima ya se reconoce el acorde.</p>
+  <button class="boton secundario" id="posicion" hidden></button>
+  <p class="ayuda">Tocá todas las cuerdas juntas: el pulgar en Mi y los otros dedos en las demás.</p>
+</main>
+
+<footer class="pie creditos">
+  Guitarra: <a href="https://zenodo.org/records/14963133">Guitar-TECHS</a>, de Pedroza, Abreu, Corey y Roman.
+  Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.
+  Audios recortados, con el volumen igualado y pasados a MP3.
+</footer>
+
+<script src="figuras.js"></script>
+<script src="clips.js"></script>
+<script src="sonido.js"></script>
+<script src="consulta.js"></script>
+</body>
+</html>

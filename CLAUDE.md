@@ -71,7 +71,8 @@ El uso real es: el teléfono o una tablet apoyados en un atril, mientras se toca
 │   └── general/            Material mezclado o sin clasificar
 │
 ├── herramientas/
-│   └── lectura/            NO TOCAR
+│   ├── lectura/            NO TOCAR
+│   └── acordes/            Consulta y entrenador de acordes, con audios en MP3
 │
 ├── js/
 │   ├── app.js              Ruteo y render
@@ -132,6 +133,8 @@ Notas de la clase: prestar atención al apagado de la mano derecha.
 ### Sin registro
 
 No hay registro de progreso en el sitio (rúbricas, aciertos, exportaciones). Existió y se sacó a pedido: la página tiene que ser ágil. El seguimiento se anota en texto libre, fuera del sitio. No volver a agregarlo sin que se pida.
+
+Única excepción, pedida: el entrenador de `herramientas/acordes/` recuerda en el teléfono el nivel, las inversiones y las últimas respuestas de cada tipo, para repetir más lo que se confunde. Sin historial, puntajes ni exportación.
 
 ### Sesión diaria del curso
 

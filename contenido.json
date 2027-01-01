@@ -8,6 +8,11 @@
         "url": "herramientas/lectura/",
         "meta": "5 min/día",
         "descripcion": "Reconocimiento de notas en pentagrama, tres niveles, con sonido y registro de sesiones."
+      },
+      {
+        "titulo": "Acordes",
+        "url": "herramientas/acordes/",
+        "descripcion": "Elegís nota y tipo, suena el acorde en guitarra y sale la figura para tocarlo en el bajo."
       }
     ],
     "curso": {

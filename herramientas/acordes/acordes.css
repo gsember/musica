@@ -1,0 +1,63 @@
+/* Propio de la herramienta de acordes. Lo general viene de css/estilos.css. */
+.menus{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.menus label{font-size:.85rem;color:var(--muted)}
+.menus select{
+  display:block;width:100%;min-height:3.4rem;margin-top:.25rem;padding:0 .7rem;
+  background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;
+  font-family:inherit;font-size:1.2rem;
+}
+.menus select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#titulo{margin:1.25rem 0 1rem}
+#escuchar{width:100%;min-height:4rem;font-size:1.1rem}
+#escuchar:disabled{opacity:.5}
+#posicion{width:100%;margin-top:1rem}
+#aviso{margin-top:1rem}
+[hidden]{display:none !important}
+
+.mastil{display:block;width:100%;height:auto;margin-top:1.25rem}
+.mastil text{font-family:'Inter Tight',system-ui,sans-serif;text-anchor:middle}
+.mastil .traste{stroke:var(--apagado);stroke-width:2}
+.mastil .cejuela{stroke:var(--ink);stroke-width:7}
+.mastil .cuerda{stroke:var(--muted)}
+.mastil .marca{fill:var(--rule)}
+.mastil .num{font-size:20px;font-weight:600;fill:var(--ink)}
+.mastil .nombre{font-size:18px;fill:var(--ink);text-anchor:end}
+.mastil .muda{font-size:20px;fill:var(--muted)}
+.mastil .punto{fill:var(--accent)}
+.mastil .punto.raiz{fill:var(--ink)}
+.mastil .grado{font-size:19px;font-weight:600;fill:var(--paper)}
+
+#detalle{list-style:none;margin-top:.5rem}
+#detalle li{padding:.45rem 0;border-bottom:1px solid var(--rule-soft)}
+.ayuda{margin-top:1rem;font-size:.9rem;color:var(--ink-soft)}
+.creditos{line-height:1.7;letter-spacing:0}
+
+/* solapas entre las partes de la herramienta */
+.solapas{display:flex;gap:.5rem;margin-bottom:1.25rem;border-bottom:1px solid var(--rule)}
+.solapas a{
+  flex:1;display:flex;align-items:center;justify-content:center;min-height:var(--toque);
+  color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;
+}
+.solapas a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+
+/* entrenador */
+.campo{font-size:.85rem;color:var(--muted)}
+.campo select{
+  display:block;width:100%;min-height:var(--toque);margin-top:.25rem;padding:0 .7rem;
+  background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;
+  font-family:inherit;font-size:1.05rem;
+}
+.opcion{display:flex;align-items:center;gap:.6rem;min-height:var(--toque);margin-bottom:.5rem}
+.opcion input{width:1.4rem;height:1.4rem;accent-color:var(--accent)}
+section h2,#otra h2{font-size:1.15rem;font-weight:600;margin:1.25rem 0 .75rem}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opciones.notas{grid-template-columns:repeat(4,1fr);margin-top:.75rem}
+.opciones .boton{min-height:3.6rem;font-size:1.1rem;text-transform:none;letter-spacing:0;padding:.5rem .25rem}
+#referencia{width:100%;margin-top:.75rem}
+.veredicto{margin-top:.75rem;padding:.6rem .9rem;background:var(--paper);border-left:4px solid;font-weight:600}
+.veredicto.bien{color:var(--hecho)}
+.veredicto.mal{color:#a12b2b}
+#siguiente{width:100%;min-height:4rem;font-size:1.1rem;margin-top:1rem}
+#comparar{display:flex;flex-direction:column;gap:.6rem;margin-top:.75rem}
+#comparar .boton{text-transform:none;letter-spacing:0;font-size:1rem}
+#sugerencia .boton{width:100%;margin-top:.75rem}
