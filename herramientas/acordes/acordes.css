@@ -107,12 +107,27 @@ section h2{font-size:1.15rem;font-weight:600;margin:1.25rem 0 .75rem}
 .opciones.tres{grid-template-columns:repeat(3,1fr)}
 .detalladas .boton,.ancho{flex-direction:column}
 .detalladas small,.ancho small{font-weight:400;font-size:.8rem;color:var(--muted)}
-.ancho{width:100%;margin-top:.75rem;text-transform:none;letter-spacing:0;font-size:1rem}
+.ancho{width:100%;box-sizing:border-box;margin-top:.75rem;text-transform:none;letter-spacing:0;font-size:1rem}
 #fin{margin-top:1rem}
-#fin h2{margin:0 0 .25rem}
+#fin h2{margin:0 0 .25rem;font-size:1.15rem}
 #fin .boton{width:100%;margin-top:.75rem}
 #caminata li:nth-child(2){border-color:var(--rule);border-width:1px}
 #caminata li:first-child{border-color:var(--accent);border-width:2px}
 .cuenta{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:var(--toque);margin:.75rem 0}
 .cuenta #marcador{margin:0}
 #reiniciar{min-height:var(--toque);padding:0 .9rem;text-transform:none;letter-spacing:0;font-size:.95rem}
+a.ancho{display:flex;align-items:center;justify-content:center;margin-top:1.5rem;text-decoration:none}
+
+/* estadística */
+.contenedor > h1{margin-bottom:1rem}
+.puntaje b{font-size:1.8rem;margin-right:.2rem}
+.niveles{list-style:none}
+.niveles li{display:flex;flex-wrap:wrap;gap:.1rem .9rem;padding:.6rem 0;border-bottom:1px solid var(--rule-soft)}
+.niveles b{width:100%}
+.niveles span{color:var(--ink-soft);font-size:.95rem}
+.campo input{
+  display:block;width:100%;box-sizing:border-box;min-height:var(--toque);margin-top:.25rem;padding:0 .7rem;
+  background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:2px;font-size:1.05rem;
+}
+#conectar .campo{display:block;margin-top:.75rem}
+#estado{margin-bottom:.75rem}

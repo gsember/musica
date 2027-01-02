@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>Acordes — Estadística</title>
+<link rel="stylesheet" href="../../css/fuentes.css">
+<link rel="stylesheet" href="../../css/estilos.css">
+<link rel="stylesheet" href="acordes.css?v=36">
+</head>
+<body>
+
+<nav class="barra"><a href="../../index.html#/bajo">← Bajo</a></nav>
+
+<main class="contenedor">
+  <div class="solapas">
+    <a href="index.html">Consulta acordes</a>
+    <a href="entrenador.html" aria-current="page">Entrenador</a>
+    <a href="progresiones.html">Para tocar</a>
+  </div>
+  <h1>Estadística</h1>
+  <p>Solo cuentan las rondas terminadas. Las que reiniciás o dejás por la mitad, no.</p>
+
+  <div id="ejercicios"></div>
+
+  <section>
+    <h2>Guardar en todos tus aparatos</h2>
+    <p class="veredicto" id="estado" role="status" hidden></p>
+    <form id="conectar">
+      <p>Pegá tu clave de GitHub una vez en cada aparato. Queda guardada en este navegador.</p>
+      <label class="campo">Clave <input type="password" id="clave" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <button class="boton ancho">Conectar</button>
+    </form>
+    <div class="doble" id="conectado" hidden>
+      <button class="boton secundario" id="reintentar">Guardar ahora</button>
+      <button class="boton secundario" id="desconectar">Desconectar</button>
+    </div>
+  </section>
+</main>
+
+<script src="registro.js?v=36"></script>
+<script src="estadistica.js?v=36"></script>
+</body>
+</html>

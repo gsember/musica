@@ -269,6 +269,7 @@
 
   recordar();
   pintar();
+  Entrenar.traerNivel();
   Clips.cargar().then(function () { $('escuchar').disabled = false; pintar(); }).catch(function () {
     avisar('No se pudo cargar la lista de sonidos. Revisá la conexión y recargá la página.');
   });

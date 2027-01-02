@@ -234,6 +234,7 @@
     if (Figuras.NOTAS[d.tono] || d.tono === 'azar') $('tono').value = d.tono;
   } catch (e) { /* dañado o bloqueado */ }
   pintar();
+  Entrenar.traerNivel();
   Clips.cargar().then(function () { $('escuchar').disabled = false; }).catch(function () {
     $('aviso').textContent = 'No se pudo cargar la lista de sonidos. Revisá la conexión y recargá la página.';
     $('aviso').hidden = false;

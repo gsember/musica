@@ -196,6 +196,7 @@
   } catch (e) { /* dañado o bloqueado */ }
   tempo(0);
   pintar();
+  Entrenar.traerNivel();
   Clips.cargar().then(function () { $('escuchar').disabled = false; }).catch(function () {
     avisar('No se pudo cargar la lista de sonidos. Revisá la conexión y recargá la página.');
   });
